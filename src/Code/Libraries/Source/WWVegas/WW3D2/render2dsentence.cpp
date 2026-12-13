@@ -20,6 +20,7 @@
 #include "WW3D2/SurfaceClassInline.h"
 #include "WW3D2/Render2DClass.h"
 #include "WWMath/Vector3.h"
+#include "WWLib/WordVector.h"
 #include "WW3D2/FontCharsClassGdiState.h"
 #include <math.h>
 
@@ -481,6 +482,10 @@ FontCharsClass::FontCharsClass() :
 }
 
 // FUNCTION: BFME2 0x00157E50 size=15 name=?resize@BfmeWordVec@@QAEXI@Z evidence=N:ledger tier=B hypothesis:K
+void BfmeWordVec::resize(unsigned n)
+{
+	resize(n, 0);
+}
 
 // FUNCTION: BFME2 0x00157FF0 size=1323 name=?Store_Thai_GDI_Glyph@FontCharsClass@@AAEPBVFontCharsClassCharDataStruct@@G@Z evidence=N:ledger tier=B hypothesis:K
 
