@@ -287,6 +287,9 @@
 // object=O0024EEBB name-evidence=W
 // Extents and edges are hypotheses; byte verification alone does not establish original TU boundaries.
 #include "GameLogic/Module/RandomSoundSelectorClientBehavior.h"
+#include "GameLogic/Module/ToggleDeploySpecialAbilityUpdate.h"
+#include "GameLogic/Module/DetachableRiderUpdate.h"
+#include "GameLogic/Module/ObjectCreationUpgrade.h"
 // FUNCTION: BFME2 0x0024EE77 size=68 name=??0SupplyTruckAIUpdateModuleData@@QAE@XZ evidence=N:ledger tier=B hypothesis:mm1-neighbour-callers+class
 SupplyTruckAIUpdateModuleData::SupplyTruckAIUpdateModuleData()
 {
@@ -604,6 +607,10 @@ void ToggleDeploySpecialAbilityUpdateModuleData::buildFieldParse(MultiIniFieldPa
 }
 
 // FUNCTION: BFME2 0x0024F7DE size=59 name=?friend_newModuleInstance@ToggleDeploySpecialAbilityUpdate@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
+Module *ToggleDeploySpecialAbilityUpdate::friend_newModuleInstance(Thing *thing, const ModuleData *moduleData)
+{
+	return new ToggleDeploySpecialAbilityUpdate(thing, moduleData);
+}
 // FUNCTION: BFME2 0x0024F819 size=84 name=?friend_newModuleData@ToggleDeploySpecialAbilityUpdateModuleData@@SAPAVModuleData@@PAVINI@@@Z evidence=N:ledger tier=A
 ModuleData *ToggleDeploySpecialAbilityUpdateModuleData::friend_newModuleData(INI *ini)
 {
@@ -613,6 +620,10 @@ ModuleData *ToggleDeploySpecialAbilityUpdateModuleData::friend_newModuleData(INI
 	return data;
 }
 // FUNCTION: BFME2 0x0024F86D size=56 name=?friend_newModuleInstance@DetachableRiderUpdate@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
+Module *DetachableRiderUpdate::friend_newModuleInstance(Thing *thing, const ModuleData *moduleData)
+{
+	return new DetachableRiderUpdate(thing, moduleData);
+}
 // FUNCTION: BFME2 0x0024F8A5 size=81 name=?friend_newModuleData@DetachableRiderUpdateModuleData@@SAPAVModuleData@@PAVINI@@@Z evidence=N:ledger tier=A
 ModuleData *DetachableRiderUpdateModuleData::friend_newModuleData(INI *ini)
 {
@@ -801,6 +812,10 @@ Module *LocomotorSetUpgrade::friend_newModuleInstance(Thing *thing, const Module
 	return new LocomotorSetUpgrade(thing, moduleData);
 }
 // FUNCTION: BFME2 0x0024FF6B size=65 name=?friend_newModuleInstance@ObjectCreationUpgrade@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
+Module *ObjectCreationUpgrade::friend_newModuleInstance(Thing *thing, const ModuleData *moduleData)
+{
+	return new ObjectCreationUpgrade(thing, moduleData);
+}
 // FUNCTION: BFME2 0x0024FFAC size=84 name=?friend_newModuleData@ObjectCreationUpgradeModuleData@@SAPAVModuleData@@PAVINI@@@Z evidence=N:ledger tier=A
 ModuleData *ObjectCreationUpgradeModuleData::friend_newModuleData(INI *ini)
 {
@@ -1482,6 +1497,10 @@ ModuleData *InvisibilitySpecialPowerModuleData::friend_newModuleData(INI *ini)
 	return data;
 }
 // FUNCTION: BFME2 0x0025191F size=56 name=?friend_newModuleInstance@CashHackSpecialPower@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
+Module *CashHackSpecialPower::friend_newModuleInstance(Thing *thing, const ModuleData *moduleData)
+{
+	return new CashHackSpecialPower(thing, moduleData);
+}
 // FUNCTION: BFME2 0x00251957 size=84 name=?friend_newModuleData@CashHackSpecialPowerModuleData@@SAPAVModuleData@@PAVINI@@@Z evidence=N:ledger tier=A
 ModuleData *CashHackSpecialPowerModuleData::friend_newModuleData(INI *ini)
 {
