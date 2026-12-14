@@ -144,6 +144,13 @@ void W3DShadowGeometryMesh::deleteNeighbors(void)
 // FUNCTION: BFME2 0x000F07C3 size=64 name=?allocateSilhouette@W3DVolumetricShadow@@IAE_NHH@Z evidence=N:ledger tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x000F0803 size=47 name=?deleteSilhouette@W3DVolumetricShadow@@IAEXH@Z evidence=N:ledger tier=B hypothesis:K
+void W3DVolumetricShadow::deleteSilhouette(int meshIndex)
+{
+	if (m_silhouetteIndex[meshIndex])
+		delete[] m_silhouetteIndex[meshIndex];
+	m_numSilhouetteIndices[meshIndex] = 0;
+	m_silhouetteIndex[meshIndex] = NULL;
+}
 
 // FUNCTION: BFME2 0x000F0832 size=16 name=?resetSilhouette@W3DVolumetricShadow@@IAEXH@Z evidence=N:ledger tier=B hypothesis:K
 // Empties the mesh's silhouette without freeing the index memory allocateSilhouette made.
