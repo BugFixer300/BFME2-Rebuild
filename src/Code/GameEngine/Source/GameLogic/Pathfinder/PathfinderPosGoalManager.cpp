@@ -71,6 +71,13 @@ Real PathfinderPosGoalManager::rva004DD843()
 }
 
 // FUNCTION: BFME2 0x004DD84D size=57 name=?rva004DD84D@PathfinderPosGoalManager@@QAE_NPAVCoord3D@@@Z evidence=X:retail PE exports class Coord3D: ??0Matrix4D@@QAE@ABVCoord3D@@@Z tier=A
+Bool PathfinderPosGoalManager::rva004DD84D(Coord3D *pos)
+{
+	if (m_slot04.m_cell.x == -0xA2C2A)
+		return false;
+	*pos = cellToWorldForObject(m_object, m_slot04.m_cell, (PathfindLayerEnum)m_slot04.m_layer);
+	return true;
+}
 
 // FUNCTION: BFME2 0x004DD886 size=10 name=?rva004DD886@@YAPAXXZ evidence=?:placeholder tier=A
 
