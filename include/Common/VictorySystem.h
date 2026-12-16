@@ -32,10 +32,12 @@ struct CellGridCell
 class FactionVictoryParameters
 {
 public:
-    FactionVictoryParameters() : m_unk0x4(0.0f), m_unk0x8(0.0f), m_unk0xC(0.0f), m_unk0x10(0.0f), m_unk0x14(0.0f) {}
+    FactionVictoryParameters() : m_allyDeathScaleFactor(0.0f), m_enemyKillScaleFactor(0.0f),
+        m_mapToCellVictoryRatio(0.0f), m_victoryThreshold(0.0f), m_majorUnitValue(0.0f) {}
     void xfer(Xfer *xfer);
     AsciiString m_name; //0
-    float m_unk0x4, m_unk0x8, m_unk0xC, m_unk0x10, m_unk0x14; //4..14
+    float m_allyDeathScaleFactor, m_enemyKillScaleFactor, m_mapToCellVictoryRatio; //4..C
+    float m_victoryThreshold, m_majorUnitValue; //10..14
 };
 class VictorySystem : public SubsystemInterface, public Snapshot
 {
