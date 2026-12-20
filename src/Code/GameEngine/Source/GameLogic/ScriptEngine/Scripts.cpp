@@ -874,7 +874,8 @@ ScriptGroup::ScriptGroup() :
 // FUNCTION: BFME2 0x003B40FA size=6 name=?GetSnapshotName@ScriptGroup@@MBEPBDXZ evidence=N:ledger tier=A
 const char *ScriptGroup::GetSnapshotName() const
 {
-	return "ScriptGroup";
+	static const char snapshotName[] = "ScriptGroup";
+	return snapshotName;
 }
 
 // FUNCTION: BFME2 0x003B410E size=57 name=??0ScriptGroup@@QAE@PBV0@@Z evidence=N:ledger tier=A
