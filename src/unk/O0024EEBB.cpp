@@ -1993,6 +1993,11 @@ ModuleData *ModelConditionAudioLoopClientBehaviorModuleData::friend_newModuleDat
 	return data;
 }
 // FUNCTION: BFME2 0x00252DEB size=32 name=??0TerrainResourceClientBehavior@@QAE@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
+TerrainResourceClientBehavior::TerrainResourceClientBehavior(Thing *thing, const ModuleData *moduleData)
+	: ClientBehaviorModule(thing, moduleData), m_feedbackShown(FALSE)
+{
+}
+
 // FUNCTION: BFME2 0x00252E0B size=69 name=?getModuleNameKey@TerrainResourceClientBehavior@@UBE?AW4NameKeyType@@XZ evidence=N:ledger tier=A
 // FUNCTION: BFME2 0x00252E50 size=6 name=?name@TerrainResourceClientBehavior@@QBEPBDXZ evidence=N:ledger tier=A
 const char *TerrainResourceClientBehavior::name() const
